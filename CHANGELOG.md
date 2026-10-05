@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Added
+- **LiteLLM Proxy is a provider: your LiteLLM gateway spend lands in CodeBurn.** LiteLLM is a drop-in LLM gateway, and when your tools route through it, the proxy — not a local file — is where the usage is recorded. CodeBurn reads your own usage straight from the proxy's self-service per-day/per-model daily activity endpoint (`/user/daily/activity`), so it arrives on the dashboard and the menu bar automatically instead of being buried in the `/ui/usage/` web page. Set `LITELLM_BASE_URL` (defaults to `http://localhost:4000`) plus a `LITELLM_API_KEY` (or `LITELLM_KEY`, or `LITELLM_MASTER_KEY`) in the environment CodeBurn runs with, or store them in config.json with `codeburn litellm --base-url <url> --api-key <key>` so the menu bar can reach them without shell env. A non-admin virtual key is auto-scoped to its owner's user_id, so each developer sees their own burn. Spend is counted in headline totals by default — designed for setups where the proxy is the only record of usage. If your local tools record the same proxied requests themselves, run `codeburn gateway-totals exclude` to show LiteLLM as its own row instead of double-counting. Per-day, per-model rows (cost, input/output/cache tokens, request count) map 1:1 onto CodeBurn's day aggregates.
+
 ## 0.9.29 - 2026-12-14
 
 Upgrade note: the first start after updating reads all your session history again and rebuilds CodeBurn's saved data once. On one large history this took about 80 s on a quiet machine, and nothing is shown until it finishes. After that CodeBurn returns to normal. Past days can change, because the price list was refreshed and several readers now count differently (see Fixed, money and counts). Days whose session files are gone keep the figures saved for them. The desktop app's Outcome card and the yield tabs on Optimize no longer load by themselves: they show a button, and yield runs when you press it.
